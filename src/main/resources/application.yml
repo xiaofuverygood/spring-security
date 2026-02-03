@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: cloud-payment-service  # 服务名
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource  # 当前数据源操作类型
+    url: jdbc:mysql://localhost:3306/db2019?usrUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true  # useSSL(安全协议) mysql5.7以前默认false(通过账号密码连接),true(通过证书或令牌连接)
+    username: root
+    password: 123456
+  redis:
+    host: localhost
+
+mybatis-plus:
+#  mapper-locations: classpath:mapper/*.xml  # 配置mapper的扫描，找到所有的mapper.xml映射文件
+  type-aliases-package: com.fsy.security.pojo.entity  # 搜索指定包别名
+  global-config:
+    db-config:
+      table-prefix: sys_  #全局的表名前缀。要求 表名前缀 + 实体类名 应该等于 表名称
+      # id-type: auto # 全局的主键生成策略。auto表示数据库主键自增
+
+# 日志框架
+#logging:
+#  config: classpath:log/logback-spring.xml
